@@ -1,0 +1,127 @@
+/* ===== the invitation card. Everything is sized in cqw (a percent of the card's width) so it scales perfectly ===== */
+.inv{--s:1;position:relative;aspect-ratio:5/7;width:100%;container-type:inline-size;overflow:hidden;border-radius:10px;color:var(--ink);background:var(--bg);font-family:"Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 20px 50px -20px rgba(0,0,0,.55)}
+.inv-decor{position:absolute;inset:0;width:100%;height:100%}
+.inv-body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:13cqw 12cqw;gap:2.2cqw}
+.al-left .inv-body{align-items:flex-start;text-align:left}
+.inv-kicker{font-size:calc(3.2cqw*var(--s));letter-spacing:.3em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.inv-title{margin:0;font-family:var(--head);font-weight:500;font-size:calc(10.5cqw*var(--s));line-height:1.1;overflow-wrap:anywhere}
+.f-script .inv-title{font-size:calc(14cqw*var(--s));font-weight:400;line-height:1.05}
+.f-caps .inv-title{font-size:calc(15cqw*var(--s));text-transform:uppercase;letter-spacing:.04em;font-weight:400;line-height:1}
+.f-sans .inv-title{font-weight:600;font-size:calc(9cqw*var(--s))}
+.inv-sub{font-size:calc(4cqw*var(--s));opacity:.85}
+.inv-when{display:flex;flex-direction:column;gap:.6cqw;margin-top:1.5cqw;font-size:calc(3.8cqw*var(--s))}.inv-when b{font-weight:700}.inv-when span{opacity:.85}
+.inv-where{display:flex;flex-direction:column;font-size:calc(3.4cqw*var(--s));opacity:.9}
+.inv-msg{margin:1cqw 0 0;font-size:calc(3.3cqw*var(--s));font-style:italic;line-height:1.5;max-width:100%}
+.inv-dress{font-size:calc(3.1cqw*var(--s));color:var(--acc);font-weight:600}
+.inv-host{font-family:var(--head);font-size:calc(4.2cqw*var(--s));margin-top:1.5cqw}
+.f-script .inv-host{font-size:calc(5.6cqw*var(--s))}
+.inv-photo{overflow:hidden;border:.9cqw solid var(--acc);background:var(--soft);flex:none}
+.inv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-arch{width:40cqw;height:46cqw;border-radius:20cqw 20cqw 1.5cqw 1.5cqw}
+.pf-round{width:34cqw;height:34cqw;border-radius:50%}
+.pf-rect{width:58cqw;height:32cqw;border-radius:1.2cqw}
+.t-confetti .inv-body,.t-balloons .inv-body{padding-top:20cqw}
+.t-balloons .inv-body{padding-top:40cqw}
+.t-blush .inv-body{padding:19cqw 12cqw}
+.t-nursery .inv-body{padding-bottom:16cqw}
+
+/* ===== animation ===== */
+.inv .a{transform-box:fill-box;transform-origin:center}
+.inv.anim .a{animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.inv.anim .a-fall{animation-name:aFall;animation-timing-function:linear}
+.inv.anim .a-rise{animation-name:aRise;animation-timing-function:linear}
+.inv.anim .a-sway{animation-name:aSway}
+.inv.anim .a-swing{animation-name:aSwing}
+.inv.anim .a-twinkle{animation-name:aTwinkle}
+.inv.anim .a-pulse{animation-name:aPulse}
+.inv.anim .a-breathe{animation-name:aBreathe}
+.inv.anim .a-spin{animation-name:aSpin;animation-timing-function:linear}
+.inv.anim .a-spinY{animation-name:aSpinY}
+.inv.anim .a-float{animation-name:aFloat}
+.inv.anim .a-drift{animation-name:aDrift;animation-direction:alternate}
+.inv.anim .a-firefly{animation-name:aFirefly}
+.inv.anim .a-flicker{animation-name:aFlicker;animation-timing-function:linear}
+.inv.anim .a-burst{animation-name:aBurst;animation-timing-function:ease-out}
+.inv.anim .a-beam{animation-name:aBeam}
+.inv.anim .a-bars{animation-name:aBars}
+.inv.anim .a-wave{animation-name:aWave;animation-timing-function:linear}
+.inv.anim .a-hue{animation-name:aHue;animation-timing-function:linear}
+.inv.anim .a-shoot{animation-name:aShoot;animation-timing-function:linear}
+.inv.anim .a-draw{animation-name:aDraw;animation-iteration-count:1;animation-timing-function:ease-out;stroke-dasharray:1000}
+.inv.anim .a-bloom{animation-name:aBloom;animation-iteration-count:1;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}
+.inv.thumb .a{animation:none}
+
+@keyframes aFall{0%{transform:translate(0,-60px) rotate(0deg)}100%{transform:translate(var(--sway,30px),780px) rotate(var(--rot,360deg))}}
+@keyframes aRise{0%{transform:translate(0,800px)}50%{transform:translate(var(--sway,0px),340px)}100%{transform:translate(0,-180px)}}
+@keyframes aSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes aSwing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes aTwinkle{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes aPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.07)}}
+@keyframes aBreathe{0%,100%{transform:scale(.9)}50%{transform:scale(1.1)}}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aSpinY{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.06)}}
+@keyframes aFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes aDrift{from{transform:translateX(calc(var(--drift,40px) * -1))}to{transform:translateX(var(--drift,40px))}}
+@keyframes aFirefly{0%,100%{transform:translate(0,0);opacity:.2}25%{opacity:1}50%{transform:translate(var(--dx,24px),var(--dy,-30px));opacity:.45}75%{opacity:1}}
+@keyframes aFlicker{0%,100%{transform:scale(1,1);opacity:1}25%{transform:scale(.92,1.12);opacity:.9}50%{transform:scale(1.06,.9);opacity:.8}75%{transform:scale(.95,1.08);opacity:1}}
+@keyframes aBurst{0%{transform:scale(.15);opacity:0}10%{opacity:1}75%{opacity:.8}100%{transform:scale(1.15);opacity:0}}
+@keyframes aBeam{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes aBars{0%,100%{transform:scaleY(.18)}50%{transform:scaleY(1)}}
+@keyframes aWave{from{transform:translateX(0)}to{transform:translateX(-250px)}}
+@keyframes aHue{from{filter:hue-rotate(0deg) drop-shadow(0 0 5px var(--g)) drop-shadow(0 0 10px var(--g))}to{filter:hue-rotate(360deg) drop-shadow(0 0 5px var(--g)) drop-shadow(0 0 10px var(--g))}}
+@keyframes aShoot{0%,72%{transform:translate(540px,60px);opacity:0}74%{opacity:1}100%{transform:translate(-140px,300px);opacity:0}}
+@keyframes aDraw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes aBloom{from{transform:scale(.05) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+
+/* the words arrive one line at a time */
+.inv.anim .inv-body>*{opacity:0;animation:invUp .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*.16s + .3s)}
+.inv.anim .inv-photo{animation-name:invPop}
+@keyframes invUp{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+@keyframes invPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+
+/* shimmering titles on the gold designs, a glow on the neon one */
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .inv.anim.t-royal .inv-title,.inv.anim.t-gala .inv-title,.inv.anim.t-hearts .inv-title,.inv.anim.t-diwali .inv-title,.inv.anim.t-sangeet .inv-title{
+    background:linear-gradient(100deg,var(--ink) 35%,var(--acc) 50%,var(--ink) 65%);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    animation:invUp .9s cubic-bezier(.2,.7,.2,1) forwards,aShimmer 5s linear infinite;animation-delay:calc(var(--i,0)*.16s + .3s),1.6s}
+}
+@keyframes aShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.t-neon .inv-title,.t-neon .inv-kicker{text-shadow:0 0 .8cqw var(--acc),0 0 2.4cqw var(--acc)}
+.inv.anim.t-neon .inv-title{animation:invUp .9s cubic-bezier(.2,.7,.2,1) forwards,aGlow 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*.16s + .3s),1.2s}
+@keyframes aGlow{from{text-shadow:0 0 .6cqw var(--acc),0 0 1.6cqw var(--acc)}to{text-shadow:0 0 1.2cqw var(--soft),0 0 3.6cqw var(--soft)}}
+
+/* people who ask their device for less motion get a still card */
+@media (prefers-reduced-motion:reduce){
+  .inv .a,.inv .inv-body>*{animation:none!important}
+  .inv .inv-body>*{opacity:1!important}
+}
+
+/* ===== the envelope a guest opens ===== */
+.env-wrap{display:grid;justify-items:center;gap:10px;padding:34px 0 10px;text-align:center}
+.env{position:relative;width:min(100%,400px);aspect-ratio:7/5;perspective:1100px;cursor:pointer;animation:envIn .9s cubic-bezier(.2,.8,.2,1) both;outline-offset:6px}
+@keyframes envIn{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+.env-back{position:absolute;inset:0;border-radius:10px;background:color-mix(in srgb,var(--acc) 72%,#000);box-shadow:0 26px 50px -18px rgba(0,0,0,.65)}
+.env-paper{position:absolute;left:6%;right:6%;top:9%;bottom:7%;background:var(--bg);border-radius:6px;transition:transform .9s .35s cubic-bezier(.2,.8,.2,1)}
+.env.open .env-paper{transform:translateY(-40%)}
+.env-front{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,var(--acc),color-mix(in srgb,var(--acc) 68%,#000));clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.2,1);z-index:3}
+.env.open .env-flap{transform:rotateX(180deg);opacity:0;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .15s .3s}
+.env-seal{position:absolute;left:50%;top:54%;width:15%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);font-size:min(5.5vw,26px);z-index:4;transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.4);animation:sealPulse 1.8s ease-in-out infinite;transition:opacity .3s,transform .4s}
+@keyframes sealPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 0 color-mix(in srgb,var(--ink) 50%,transparent)}50%{box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 12px transparent}}
+.reveal{animation:reveal 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.env,.reveal{animation:none}.env-paper,.env-flap{transition:none}.env-seal{animation:none}}
+
+/* keep the words clear of the decorations that sit at the top and bottom */
+.t-neon .inv-body{padding:32cqw 12cqw 24cqw}
+.t-gala .inv-body{padding:19cqw 12cqw}
+.t-diwali .inv-body{padding:22cqw 12cqw 20cqw}
+.t-hearts .inv-body{padding:15cqw 12cqw 18cqw}
+
+/* Hindi and Telugu: use fonts that have the letters, and no wide letter-spacing (it breaks joined letters) */
+.inv{font-family:"Plus Jakarta Sans","Noto Sans Devanagari","Noto Sans Telugu",system-ui,sans-serif}
+.l-hi .inv-title,.l-hi .inv-host{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif;letter-spacing:0;text-transform:none;font-weight:600}
+.l-te .inv-title,.l-te .inv-host{font-family:"Noto Serif Telugu","Noto Sans Telugu",serif;letter-spacing:0;text-transform:none;font-weight:600}
+.l-hi .inv-kicker,.l-te .inv-kicker{letter-spacing:.06em;text-transform:none}
+.l-hi.f-script .inv-title,.l-te.f-script .inv-title,.l-hi.f-caps .inv-title,.l-te.f-caps .inv-title{font-size:calc(10.5cqw*var(--s));line-height:1.25}
