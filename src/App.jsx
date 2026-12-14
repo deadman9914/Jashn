@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { configured, supabase } from './lib/supabase'
 import { checkAdmin, fetchProfile, myEnquiries } from './lib/data'
-import { go, useRoute, useTheme } from './lib/nav'
+import { go, invitesFromUrl, useRoute, useTheme } from './lib/nav'
 import { ToastProvider } from './components/Toast.jsx'
 import Icon from './components/Icon.jsx'
 import Login from './components/Login.jsx'
@@ -17,8 +17,7 @@ import Profile from './components/Profile.jsx'
 import PublicInvite from './components/PublicInvite.jsx'
 
 export default function App() {
-  const q = new URLSearchParams(window.location.search)
-  const guest = q.get('i'), open = q.get('o')
+  const { guest, open } = invitesFromUrl()
   let body
   if (!configured) body = <Setup />
   else if (guest || open) body = <PublicInvite guestToken={guest} openToken={open} />

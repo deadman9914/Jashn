@@ -27,3 +27,10 @@ export function useTheme() {
   }, [theme])
   return [theme, () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))]
 }
+
+// The invitation code from the address: /?i=<code> (a guest's own link), /?o=<code> (the group link) or /i/<code>
+export function invitesFromUrl(loc = window.location) {
+  const q = new URLSearchParams(loc.search)
+  const fromPath = (loc.pathname.match(/^\/i\/([A-Za-z0-9]+)/) || [])[1] || null
+  return { guest: q.get('i') || fromPath, open: q.get('o') || fromPath }
+}

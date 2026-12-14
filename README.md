@@ -77,6 +77,12 @@ twinkling stars), Festival of Lights (string lights, swinging lanterns, flickeri
 - Animated invitations are lively on a normal phone. On a very old phone you can switch the animation off for that invitation.
 - An animation cannot be saved as a video or GIF. Guests view it on the invitation page.
 
+## If a guest's link opens the login page (or does not open)
+1. Make sure `netlify/functions/invite.mjs` and `public/_redirects` are really in your GitHub repository. Uploading a folder in the GitHub web page can silently skip files.
+2. In Netlify, open the project and check that the latest deploy finished, and that a function called `invite` is listed.
+3. The event must be published (Send tab, Publish invitations). Otherwise guests see "Invitation not found".
+4. A link can always be written the long way, which needs no function at all: replace `/i/` with `/?i=`, so `https://your-site/i/abc123` becomes `https://your-site/?i=abc123`.
+
 ## How sharing works
 An invitation link looks like `https://your-site/i/<code>`. The code is long and random, so it cannot be guessed. `public/_redirects` sends it to the Netlify
 function in `netlify/functions/invite.mjs`, which adds a link preview (title, date, place) for WhatsApp, then opens the invitation. The function reads only

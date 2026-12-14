@@ -5,7 +5,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 export default async (req) => {
   const url = new URL(req.url)
-  const token = (url.searchParams.get('t') || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 64)
+  // The code is read from the link itself (/i/<code>). Netlify does not always pass along the "?t=" value of a redirect, so that is only a fallback.
+  const fromPath = (url.pathname.match(/^\/i\/([A-Za-z0-9]+)/) || [])[1]
+  const token = String(fromPath || url.searchParams.get('t') || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 64)
   const base = process.env.VITE_SUPABASE_URL
   const key = process.env.VITE_SUPABASE_ANON_KEY
 
@@ -42,3 +44,6 @@ export default async (req) => {
 
   return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' } })
 }
+
+// Netlify sends every /i/<code> link straight to this function
+export const config = { path: '/i/*' }
