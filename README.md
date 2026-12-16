@@ -77,22 +77,15 @@ twinkling stars), Festival of Lights (string lights, swinging lanterns, flickeri
 - Animated invitations are lively on a normal phone. On a very old phone you can switch the animation off for that invitation.
 - An animation cannot be saved as a video or GIF. Guests view it on the invitation page.
 
-## If a guest's link opens the login page (or does not open)
-1. Make sure `netlify/functions/invite.mjs` and `public/_redirects` are really in your GitHub repository. Uploading a folder in the GitHub web page can silently skip files.
-2. In Netlify, open the project and check that the latest deploy finished, and that a function called `invite` is listed.
-3. The event must be published (Send tab, Publish invitations). Otherwise guests see "Invitation not found".
-4. A link can always be written the long way, which needs no function at all: replace `/i/` with `/?i=`, so `https://your-site/i/abc123` becomes `https://your-site/?i=abc123`.
+## How invitation links work
+A link looks like `https://your-site/?i=<code>`. It is simply your home page with the code after it, so it works on any Netlify site with no setting, rule or function.
+The code is long and random, so it cannot be guessed. Guests do not need an account. Invitations work only after you press **Publish invitations**, and stop accepting replies when you close RSVPs or the deadline passes.
 
-## How sharing works
-An invitation link looks like `https://your-site/i/<code>`. The code is long and random, so it cannot be guessed. `public/_redirects` sends it to the Netlify
-function in `netlify/functions/invite.mjs`, which adds a link preview (title, date, place) for WhatsApp, then opens the invitation. The function reads only
-the two environment variables above. Guests do not need an account. Invitations work only after you press **Publish invitations**, and stop accepting replies when you close RSVPs or the deadline passes.
+Older links in the form `https://your-site/i/<code>` still work too: `public/_redirects` and `public/404.html` both send them to the right place. If an `/i/` link ever shows "Page not found", change `/i/` to `/?i=` in the address, and check that the `public` folder reached your GitHub repository.
 
-## Before you open it to the public
-- Fill in your email and the date in `public/privacy.html` and `public/terms.html`, and have them reviewed. They are plain-language drafts.
-- Guest lists contain other people's phone numbers. The pages say hosts must have permission to share them. Keep it that way.
-- Set up email sending in Supabase (step 1.4) so sign-up and reset emails are delivered.
-- Check the current free-plan limits of Supabase and Netlify, and how backups work on your Supabase plan. Free Supabase projects can pause when unused for a while.
+**If a guest sees the login page** the link had no code in it. **If they see "Invitation not found"** the event is not published yet (Send tab, Publish invitations), or the code is wrong.
+
+*Optional:* `netlify/functions/invite.mjs` can make a link with a personal preview (title, date and place) in WhatsApp: share `https://your-site/p/<code>` instead. Ordinary links show a general "You are invited" preview.
 
 ## What is not included
 - Invitations are links (WhatsApp, copy, email app). Jashn does not send WhatsApp messages, SMS or emails by itself.

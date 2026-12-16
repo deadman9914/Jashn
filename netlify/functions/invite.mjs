@@ -1,13 +1,13 @@
-// Opens when someone taps a shared invitation link like /i/<code>.
+// Opens when someone taps a preview link like /p/<code>.
 // It adds a link preview (title, date and place) so WhatsApp and other chat apps show a nice card,
 // then sends the person on to the invitation page. It only reads public preview data and never writes anything.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
-export default async (req) => {
+export default async (req, context) => {
   const url = new URL(req.url)
-  // The code is read from the link itself (/i/<code>). Netlify does not always pass along the "?t=" value of a redirect, so that is only a fallback.
-  const fromPath = (url.pathname.match(/^\/i\/([A-Za-z0-9]+)/) || [])[1]
-  const token = String(fromPath || url.searchParams.get('t') || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 64)
+  // The code comes from the link itself (/p/<code>); the other forms are only fallbacks
+  const raw = (context && context.params && context.params.token) || (url.pathname.match(/^\/[ip]\/([A-Za-z0-9]+)/) || [])[1] || url.searchParams.get('t') || ''
+  const token = String(raw).replace(/[^a-zA-Z0-9]/g, '').slice(0, 64)
   const base = process.env.VITE_SUPABASE_URL
   const key = process.env.VITE_SUPABASE_ANON_KEY
 
@@ -37,7 +37,7 @@ export default async (req) => {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Jashn">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${esc(image)}"><meta property="og:url" content="${esc(origin + '/i/' + token)}">
+<meta property="og:image" content="${esc(image)}"><meta property="og:url" content="${esc(origin + '/p/' + token)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0;url=${esc(target)}">
 </head><body><p>Opening your invitation… <a href="${esc(target)}">Tap here if nothing happens</a>.</p><script>location.replace(${JSON.stringify(target)})</script></body></html>`
@@ -45,5 +45,6 @@ export default async (req) => {
   return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' } })
 }
 
-// Netlify sends every /i/<code> link straight to this function
-export const config = { path: '/i/*' }
+// OPTIONAL: a link with a personal preview. Share https://your-site/p/<code> instead of /i/<code>.
+// (Ordinary /i/<code> links do not need this function: they are a plain redirect, see public/_redirects.)
+export const config = { path: '/p/:token' }

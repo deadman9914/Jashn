@@ -32,5 +32,7 @@ export function useTheme() {
 export function invitesFromUrl(loc = window.location) {
   const q = new URLSearchParams(loc.search)
   const fromPath = (loc.pathname.match(/^\/i\/([A-Za-z0-9]+)/) || [])[1] || null
-  return { guest: q.get('i') || fromPath, open: q.get('o') || fromPath }
+  // a code in ?i= or /i/ may be a guest's own code or the group link's code, so the page tries both
+  const any = q.get('i') || fromPath
+  return { guest: any, open: q.get('o') || any }
 }

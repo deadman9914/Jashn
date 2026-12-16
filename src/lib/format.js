@@ -40,7 +40,8 @@ export const waLink = (phone, text) => {
   const num = d.length === 10 ? '91' + d : d
   return `https://wa.me/${num}?text=${encodeURIComponent(text)}`
 }
-export const inviteUrl = (token) => `${window.location.origin}/i/${token}`
+// The address works on its own: it is just the home page with the code after it, so it needs no Netlify rule or function.
+export const inviteUrl = (token) => `${window.location.origin}/?i=${token}`
 export function calendarUrl(ev) {
   if (!ev.starts_at) return null
   const f = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')

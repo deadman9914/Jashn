@@ -1,2 +1,2 @@
-# A shared invitation link like /i/<code> opens a small function that adds a link preview, then sends people to the invitation
-/i/*  /.netlify/functions/invite?t=:splat  200!
+# A guest's invitation link, /i/<code>, is sent straight on to the invitation page. This is a plain Netlify redirect and needs no function.
+/i/:token  /?i=:token  302
